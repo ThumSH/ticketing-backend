@@ -4,9 +4,14 @@ import { EventsModule } from './events/events.module';
 import { BullModule } from '@nestjs/bullmq';
 import { OrdersModule } from './orders/orders.module';
 import { TicketsModule } from './tickets/tickets.module';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: '.env.local',
+    }),
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: 'localhost',

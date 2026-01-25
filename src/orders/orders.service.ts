@@ -9,7 +9,7 @@ export class OrdersService {
 
   async placeOrder(orderData: CreateOrderDto) {
     // 1. Add the user to the Redis Queue
-    // We give the job a name ('buy-ticket') and some data (eventId, userId)
+    // We give the job a name ('buy-ticket') and some data
     console.log('🚀 Adding Job to Queue:', orderData);
     await this.ticketQueue.add('buy-ticket', {
       userId: orderData.userId,
