@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param } from '@nestjs/common';
 import { EventsService } from './events.service';
 
 @Controller('events') // This means all URLs start with /events
@@ -13,5 +13,10 @@ export class EventsController {
   @Get() // Request: GET localhost:3000/events
   async findAll() {
     return this.eventsService.findAll();
+  }
+
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.eventsService.findOne(+id); // The '+' converts string to number
   }
 }

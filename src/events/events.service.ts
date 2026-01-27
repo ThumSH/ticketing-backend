@@ -53,6 +53,14 @@ export class EventsService {
       relations: ['ticketTypes'],
     });
   }
+
+  async findOne(id: number) {
+    return this.eventRepository.findOne({
+      where: { id },
+      relations: ['ticketTypes'], // We need the ticket types to show prices!
+    });
+  }
+  
   async create(body: any) {
     const event = this.eventRepository.create(body);
     return this.eventRepository.save(event);
